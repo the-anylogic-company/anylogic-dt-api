@@ -1,6 +1,8 @@
 ---
 name: anylogic-dt-api
 description: Builds, edits, audits, verifies, films, and deploys AnyLogic (8.9.11+) simulation models via the Design-Time Python API (anylogic_design_time_api). Use when creating or modifying AnyLogic models, flowcharts, space markup, 2D/3D animation, reusable custom blocks, experiments, AnyLogic Cloud Run Configurations/uploads, presentation films, or auditing this skill itself.
+license: Apache-2.0
+compatibility: Requires AnyLogic 8.9.11+ with the Design-Time Python API connector, Python 3.11+, and py4j (optional Pillow for 3D text metrics and PNG capture; ffmpeg and Playwright for films).
 ---
 
 # AnyLogic Design-Time Python API

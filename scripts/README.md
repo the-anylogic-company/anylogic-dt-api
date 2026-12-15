@@ -8,11 +8,13 @@ QA, fix-up and audit helpers for AnyLogic models edited through the Design-Time 
 - Python 3.11 or newer (tested on 3.13)
 - The `anylogic_design_time_api` package **bundled with the IDE**. `_env.add_anylogic_path()` puts the IDE's copy first on `sys.path`, so the Python wrapper always matches the IDE's Java side. Do not install it from PyPI for these scripts.
 
-The scripts never install packages themselves. Install the dependencies once:
+The scripts never install packages themselves. Install the dependencies once (prefer the hash-pinned lockfile for deterministic installs):
 
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
 ```
+
+(`requirements.txt` holds the loose ranges used to generate `requirements.lock`.)
 
 | Package  | Needed by                                                                       | Required                                          |
 | -------- | ------------------------------------------------------------------------------- | ------------------------------------------------- |

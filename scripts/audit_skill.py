@@ -183,6 +183,23 @@ def audit_skill(skill_dir: Path = SKILL_DIR) -> tuple[list[str], list[str], dict
                         errors.append(f"SKILL.md: description exceeds 1024 chars ({len(desc_val)})")
                     if "<" in desc_val or ">" in desc_val:
                         warnings.append("SKILL.md: frontmatter description should not contain XML angle brackets")
+                compat_m = re.search(r"^compatibility:\s*(.*)$", fm, re.M)
+                if compat_m:
+                    compat_raw = compat_m.group(1).strip()
+                    if compat_raw in ("|", ">", "|-", ">-"):
+                        block_lines = []
+                        for bl in fm[compat_m.end():].splitlines():
+                            if bl.startswith((" ", "\t")) or not bl.strip():
+                                block_lines.append(bl.strip())
+                            else:
+                                break
+                        compat_val = " ".join(x for x in block_lines if x)
+                    else:
+                        compat_val = compat_raw.strip("'\"")
+                    if not compat_val:
+                        errors.append("SKILL.md: frontmatter 'compatibility' is empty")
+                    elif len(compat_val) > 500:
+                        errors.append(f"SKILL.md: compatibility exceeds 500 chars ({len(compat_val)})")
 
         # 3. Internal links
         for idx, line in enumerate(lines, 1):

@@ -20,8 +20,10 @@ Works with any coding agent that supports the Agent Skills format (`SKILL.md`), 
 - Python dependencies for the bundled scripts (never installed automatically):
 
 ```bash
-pip install -r scripts/requirements.txt
+pip install --require-hashes -r scripts/requirements.lock
 ```
+
+(`scripts/requirements.txt` lists the unpinned ranges; regenerate `scripts/requirements.lock` with `uv pip compile requirements.txt --universal --python-version 3.11 --generate-hashes --no-header -o requirements.lock`.)
 
 `py4j` is required for scripts that connect to the IDE; `Pillow` is optional (`audit_skill.py` and the `.alp` static checks use the Python standard library only). Always use the `anylogic_design_time_api` package bundled with the AnyLogic IDE — [`scripts/_env.py`](scripts/_env.py) puts it ahead of any pip-installed copy automatically.
 
