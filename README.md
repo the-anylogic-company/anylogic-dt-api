@@ -9,7 +9,7 @@ Works with any coding agent that supports the Agent Skills format (`SKILL.md`), 
 | Path | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Core agent instructions: hard boundaries, starter template, design conventions, QA validation loop, and script index |
-| `references/` | On-demand topic guides loaded only when needed: [DT API workarounds](references/api-workarounds.md), [library runtime recipes](references/library-runtime-recipes.md), [custom blocks](references/custom-blocks.md), [AnyLogic Cloud & experiments](references/cloud.md), [presentation films](references/films.md), [LinkedIn drafts](references/linkedin.md), [bug reporting](references/bug-reporting.md), and [skill audit](references/skill-audit.md) |
+| [references/](references/) | On-demand topic guides loaded only when needed: [DT API workarounds](references/api-workarounds.md), [library runtime recipes](references/library-runtime-recipes.md), [custom blocks](references/custom-blocks.md), [AnyLogic Cloud & experiments](references/cloud.md), [presentation films](references/films.md), [LinkedIn drafts](references/linkedin.md), [bug reporting](references/bug-reporting.md), and [skill audit](references/skill-audit.md) |
 | [scripts/](scripts/README.md) | Portable CLI QA checks and Python layout/fix-up helpers (`rules_check.py`, `audit_canvas.py`, `check_3d.py`, `fix_3d.py`, `straighten_links.py`, `audit_skill.py`, and more) |
 | [bugs/DT_API_SUPPORT_BUGS.md](bugs/DT_API_SUPPORT_BUGS.md) | Structured template for logging verified DT API defects to report to AnyLogic Support |
 
