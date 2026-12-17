@@ -1,6 +1,8 @@
 # Dependencies for the anylogic-dt-api scripts
 # Install with: pip install -r requirements.txt
-# anylogic_design_time_api itself comes bundled with the AnyLogic IDE; do not install it from PyPI.
+# anylogic_design_time_api: the IDE bundles the markup API. For the general API install the preview separately:
+#   python -m pip install anylogic-design-time-api==8.9.12.dev1
+# (not listed here: it is a pre-release, and the scripts never install packages)
 
 py4j>=0.10
 Pillow>=10.0  # optional: check_3d.py text metrics, capture_window.py PNG encoding

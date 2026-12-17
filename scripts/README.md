@@ -6,7 +6,7 @@ QA, fix-up and audit helpers for AnyLogic models edited through the Design-Time 
 
 - AnyLogic 8.9.11 or newer with the Design-Time API connector
 - Python 3.11 or newer (tested on 3.13)
-- The `anylogic_design_time_api` package **bundled with the IDE**. `_env.add_anylogic_path()` puts the IDE's copy first on `sys.path`, so the Python wrapper always matches the IDE's Java side. Do not install it from PyPI for these scripts.
+- The `anylogic_design_time_api` package. The IDE bundles the released markup API; the general API (agent logic, library blocks, experiments, Run Configuration, Cloud export) is the pip preview: `python -m pip install anylogic-design-time-api==8.9.12.dev1`. `_env.add_anylogic_path()` puts the preview first when it carries the general API and the IDE copy does not, otherwise the IDE's copy, so the Python wrapper matches the IDE's Java side.
 
 The scripts never install packages themselves. Install the dependencies once (prefer the hash-pinned lockfile for deterministic installs):
 

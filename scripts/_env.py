@@ -1,8 +1,11 @@
 """Cross-machine environment helpers for AnyLogic Design-Time API scripts.
 
-Resolves AnyLogic's bundled Python package, the connector auth token, and the
-Models folder without hardcoded user paths. The package bundled with the IDE always
-wins over a pip-installed one, so the Python wrapper matches the IDE's Java side.
+Resolves AnyLogic's Python package, the connector auth token, and the Models folder
+without hardcoded user paths. The IDE bundles the released markup API only (presentation,
+space markup, material-handling markup); the general API (agent logic, library blocks,
+experiments, Run Configuration, Cloud export) ships as the pip preview
+(`python -m pip install anylogic-design-time-api==<preview>`). A pip-installed package
+with the general API wins; otherwise the IDE's bundled package goes first on sys.path.
 """
 
 from __future__ import annotations
@@ -23,8 +26,22 @@ def _version_key(path_str: str) -> list[tuple[int, int | str]]:
     return [(0, int(tok)) if tok.isdigit() else (1, tok.lower()) for tok in re.split(r"(\d+)", path_str)]
 
 
+def _has_general_api(root: str | Path) -> bool:
+    """The package under `root` carries the general API (agent logic, blocks, experiments)."""
+    return (Path(root) / "anylogic_design_time_api" / "generated" / "GeneratedAgentLogic.py").is_file()
+
+
+def _pip_general_api(exclude: set[str]) -> str | None:
+    """A sys.path entry (e.g. site-packages) holding the general-API package, or None."""
+    for entry in sys.path:
+        if entry and os.path.normcase(os.path.abspath(entry)) not in exclude and _has_general_api(entry):
+            return entry
+    return None
+
+
 def add_anylogic_path() -> str:
-    """Ensure AnyLogic's bundled `anylogic_design_time_api` package is first on sys.path."""
+    """Put the right `anylogic_design_time_api` first: the pip preview with the general API when the IDE
+    bundles only the markup API, else the IDE's bundled package."""
     candidates: list[str] = []
     env_dir = os.environ.get("ANYLOGIC_DIR")
     if env_dir:
@@ -43,6 +60,12 @@ def add_anylogic_path() -> str:
         p = Path(c)
         if (p / "anylogic_design_time_api").is_dir():
             s = str(p)
+            if not _has_general_api(p):
+                pip = _pip_general_api({os.path.normcase(os.path.abspath(x)) for x in candidates})
+                if pip:
+                    while s in sys.path:
+                        sys.path.remove(s)
+                    return pip
             while s in sys.path:
                 sys.path.remove(s)
             sys.path.insert(0, s)

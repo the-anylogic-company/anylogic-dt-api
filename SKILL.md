@@ -2,12 +2,12 @@
 name: anylogic-dt-api
 description: Builds, edits, audits, verifies, films, and deploys AnyLogic (8.9.11+) simulation models via the Design-Time Python API (anylogic_design_time_api). Use when creating or modifying AnyLogic models, flowcharts, space markup, 2D/3D animation, reusable custom blocks, experiments, AnyLogic Cloud Run Configurations/uploads, presentation films, or auditing this skill itself.
 license: Apache-2.0
-compatibility: Requires AnyLogic 8.9.11+ with the Design-Time Python API connector, Python 3.11+, and py4j (optional Pillow for 3D text metrics and PNG capture; ffmpeg and Playwright for films).
+compatibility: Requires AnyLogic 8.9.11+ with the Design-Time Python API connector, Python 3.11+ and py4j. Agent logic, library blocks and experiments need the general Design-Time API preview, pip install anylogic-design-time-api==8.9.12.dev1. Optional - Pillow for 3D text metrics and PNG capture; ffmpeg and Playwright for films.
 ---
 
 # AnyLogic Design-Time Python API
 
-Use Python 3.11+ with AnyLogic 8.9.11+ and its Design-Time Python API enabled. Always import `anylogic_design_time_api` from the AnyLogic installation: `scripts/_env.py` puts the IDE's bundled package ahead of any pip-installed copy, so the wrapper matches the IDE's Java side (a mismatched package fails with `Py4JException: Method ... does not exist`). Install `py4j` (and optionally `Pillow`) per [scripts/README.md](scripts/README.md); the scripts never install packages themselves.
+Use Python 3.11+ with AnyLogic 8.9.11+ and its Design-Time Python API enabled. The IDE bundles only the released markup API (presentation, space markup, material-handling markup). The general API — agent logic, library blocks, experiments, Run Configuration, `exportToCloud` — is the pip preview: `python -m pip install anylogic-design-time-api==8.9.12.dev1` (ask the user to install it; scripts never install packages). `scripts/_env.py` picks the pip preview when it carries the general API and the IDE copy does not, otherwise the IDE's bundled package (a package that does not match the IDE's Java side fails with `Py4JException: Method ... does not exist`). Install `py4j` (and optionally `Pillow`) per [scripts/README.md](scripts/README.md); the scripts never install packages themselves.
 
 **Connector token:** start the Design-Time API connector from the AnyLogic toolbar and copy the token from its dialog; toggling the connector off and on issues a new token.
 
