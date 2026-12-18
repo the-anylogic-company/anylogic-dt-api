@@ -60,6 +60,7 @@ Unknown property names are **silently ignored**. Use these exact case-sensitive 
   - `Image` from local file: `Utils.addPicture` accepts gallery names only; `Image.setImageResourceRefs(["file.png"])` throws `No resource found for path: [Ljava.lang.Object;@...`. Leave the `Image` placeholder on the welcome page for manual selection.
   - `ExcelFile`: there is no API to add a file to the model's resources; `setResourceReference(...)` with a file not yet among them is a silent no-op, and `getResourceReference()` then throws `AttributeError`. Use a `PlainVariable` of type `ExcelFile` (`new ExcelFile("data.xlsx", false)` + `readFile()` in startup) with the Cloud fallback from [cloud.md](cloud.md#1-cloud-neutral-main-rules).
   - Block name labels: no label X/Y offset accessor (only `setShowLabel`).
+  - Flowchart blocks: no accessor for the block's agent type (`Seize<MyType>`) — cast in every code property, `((MyType) agent).field`.
 
 ---
 
@@ -110,6 +111,7 @@ Unknown property names are **silently ignored**. Use these exact case-sensitive 
   - Re-fetch wrappers by name after creating charts or `GISMap`, after `ServiceWithLine.setQueueType(...)`, or after `Road` network merges.
 - **Conveyors & Lifts (spur quirks):**
   - `Conveyor.setPointList` strips Z — set height via `setZ(...)`.
+  - Two Bezier conveyors refuse to join end to start (`InvalidConnectionException`) even with coinciding ends: join straight polylines through the same ends with `setTarget` both ways, then set the Bezier point lists.
   - Two conveyors cannot both end on a third via `setTarget(mainConv)` (2nd join ejects 1st; chaining throws `StackOverflowError`) — merge via `ConveyorSpur` or `Turntable`.
   - Disconnected conveyors split into auto-named `conveyorNetwork`, `conveyorNetwork1`… — delete conveyors by name + auto-networks on rebuild.
   - Spur joins & `TransferTable`: `Conveyor.setTarget(ConveyorSpur)` rejects multi-segment Bezier conveyors and renamed spurs — create a 2-point straight 45° segment, join BEFORE renaming the spur, then apply Bezier `setPointList` (triplet order `(anchor, in_handle, out_handle)`). On merge spurs, spur offset must exceed the side conveyor's start-to-end distance (build trunk longer upstream, join, trim, re-apply side `setPointList`); on divert chutes, create a 2 px stub, `setSource(spur)`, then set full `setPointList`. On conveyors touching turntables, call `setTarget` before `setSource`. `TransferTable` requires `>= 0.50 m` span.
