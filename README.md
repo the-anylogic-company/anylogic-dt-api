@@ -65,8 +65,8 @@ See [scripts/README.md](scripts/README.md) for all environment variables and opt
 
 ## Contributing & Support
 
-- **Skill improvements, workarounds, recipes, and QA scripts:** see [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Skill self-check:** run `python -B scripts/audit_skill.py --strict` before opening a pull request.
+- **Skill improvements, workarounds, recipes, and QA scripts:** send them by email, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Skill self-check:** run `python -B scripts/audit_skill.py --strict` before sending a patch.
 - **AnyLogic product bugs or modeling support:** contact [support@anylogic.com](mailto:support@anylogic.com).
 
 ## Acknowledgements

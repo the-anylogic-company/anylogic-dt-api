@@ -14,7 +14,17 @@ Out of scope for this repository:
 - Project-specific or customer-specific model rules, names, or paths
 - General AnyLogic product bug reports and modeling support (send those to [support@anylogic.com](mailto:support@anylogic.com))
 
-## Before Opening a Pull Request
+## How to Contribute
+
+We accept contributions by email for now; pull requests are closed on GitHub. Write to [support@anylogic.com](mailto:support@anylogic.com?subject=anylogic-dt-api%20contribution) with the subject `anylogic-dt-api contribution` and include:
+
+- **One finding per email:** the proposed text or a patch, and the file it belongs to.
+- **How to reproduce it:** a minimal setup, the expected and observed results, and the AnyLogic build (e.g., `8.9.11`). We re-run each finding before publishing it.
+- **How to credit you:** a name and an optional GitHub handle for the [README](README.md#acknowledgements), or a note that you prefer no mention.
+
+By sending a contribution you confirm that you have the right to share it and agree to license it under the repository's [Apache License 2.0](LICENSE). Please leave out customer data and confidential models.
+
+## Before Sending a Patch
 
 1. **Place edits in the right file and section** — see the semantic checklist in [references/skill-audit.md](references/skill-audit.md).
    - DT API defects, setters, enums, and `setPropertyValue` keys go to `references/api-workarounds.md`.
@@ -34,10 +44,4 @@ Out of scope for this repository:
 python -B scripts/audit_skill.py --strict
 ```
 
-CI runs the same check on every pull request; all errors and warnings must be `0`.
-
-## Pull Request Tips
-
-- Keep PRs focused on one topic or script fix.
-- Note the AnyLogic build (e.g., `8.9.11`) where you verified a new API workaround or script change.
-- Fill out the PR checklist in `.github/pull_request_template.md`.
+CI runs the same check on every push; all errors and warnings must be `0`.
