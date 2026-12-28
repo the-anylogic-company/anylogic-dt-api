@@ -125,7 +125,7 @@ Follow this loop **model by model** (verify live via `ws.getModels()` — never 
 5. **Cleanup & late-edit re-check:** Mark temporary capture/debug code with a `// <tool> (temporary)` comment (e.g. `// film (temporary)`) so `rules_check.py` finds leftovers; remove all such hooks and `setBypassInitialScreen(True)`, re-run `<skill>/scripts/rules_check.py`, rebuild with `0 exceptions`, and save.
 6. **Near-completion offer (Cloud + LinkedIn):** Proactively offer:
    - **AnyLogic Cloud:** Follow the [upload consent and visibility rules](references/cloud.md#3-uploading--cloud-analytical-experiments).
-   - **Film experiment clips:** Follow the [experiment clip workflow](references/films.md) (Cloud dashboards by default).
+   - **Film experiment clips:** Follow the [experiment clip workflow](references/films.md): Cloud dashboards by default, a desktop recording for experiment types unavailable in Cloud.
    - **LinkedIn post:** Offer one copy-ready English draft grounded strictly in verified run figures, so the work reaches other modelers ([references/linkedin.md](references/linkedin.md)).
 
 ---
