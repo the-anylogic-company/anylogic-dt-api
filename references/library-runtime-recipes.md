@@ -30,10 +30,12 @@
 
 - **`SelectOutput` defaults & double-evaluation crash:**
   - `setCondition(...)` alone does NOT switch mode from probabilistic `0.5` — always call `setConditionIsProbabilistic(False)`.
+  - **Unwired branch:** a model with an unconnected `outT`/`outF` builds with 0 exceptions and runs until the first agent takes that branch (`Agent can't leave the port ... it has no connections`). Connect both outputs, or run a case that sends an agent down each one.
   - **`Choice-changed` crash:** `SelectOutput` evaluates its condition **twice** — before upstream `onExit` and again on exit. Never mutate routing fields in `SelectOutput.onEnter`, avoid side effects in the condition, and insert a zero-time unlimited `Queue` (`setMaximumCapacity("true")`) between any block whose `onExit` mutates routing fields and a downstream `SelectOutput`.
   - **`Hold` has no `size()`** (PML and Rail alike: agents only pass through it) — count the `Queue` in front of it.
   - **`Hold -> SelectOutput` stale condition trap:** A `Hold` directly feeding a `SelectOutput` lets `SelectOutput` pre-evaluate when the agent enters the upstream `Queue`, caching stale state. Insert a `0.05 s` `Delay` between `Hold` and `SelectOutput` when routing depends on live state at release time.
 - **`Delay` evaluates duration BEFORE `onEnter` runs** — compute per-agent durations upstream.
+- **`Delay` completion vs departure:** with `Forced pushing` off, a blocked receiver holds the agent in the `Delay`: `On at exit` fires when processing ends, `On exit` only when the agent leaves. Measure processing time from `On enter` to `On at exit`; `On exit` adds downstream blocking to it. A `Queue` with free space after the `Delay` hides the difference. With `Forced pushing` on, the same blockage is a runtime error (`An agent was not able to leave the port`).
 - **`Wait.free(agent)`** releases only one agent per event in a tight loop; stagger or use `remove(agent)` for batches — always `break;` after `wait.free(a)` inside a multi-resource dispatch loop (restarting the dispatcher in `0.05 s`), or the next idle resource double-dispatches `wait.get(0)`. Inside `Wait.onEnter`, `wait.free(agent)` defers removal until `onEnter` returns, so companion loops must skip `agent` (`w.get(i) != agent`).
 - **`Source.inject(1)`** does not execute `On at exit` synchronously inside `inject()` — pass per-entity metadata through a FIFO queue, not a shared scalar field.
 - **`Sink` deletes the agent itself** — never call `remove_<pop>(agent)` inside `Sink.onEnter` (`Error in deleteSelf()`).

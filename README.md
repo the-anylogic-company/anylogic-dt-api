@@ -69,6 +69,10 @@ See [scripts/README.md](scripts/README.md) for all environment variables and opt
 - **Skill self-check:** run `python -B scripts/audit_skill.py --strict` before opening a pull request.
 - **AnyLogic product bugs or modeling support:** contact [support@anylogic.com](mailto:support@anylogic.com).
 
+## Acknowledgements
+
+Kudos to [@JacobenVosloo](https://github.com/JacobenVosloo) ([The AnyLogic Modeler](https://theanylogicmodeler.com/)) for the `Delay` completion vs departure test, the contrast-case idea and pointing out unwired `SelectOutput` branches.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
