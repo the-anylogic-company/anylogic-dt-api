@@ -114,8 +114,8 @@ Architecture and naming apply to every model. Screens, headers, welcome page, ca
 
 Follow this loop **model by model** (verify live via `ws.getModels()` — never mark models done from memory):
 
-1. **Full rebuild:** Run full rebuild script → assert `raised 0 exceptions` → `model.saveModel()`.
-2. **Automated QA gate (`0 findings`):** Run `python -B <skill>/scripts/rules_check.py "<Model Name>"` (`STYLE` notes are advisory). Fix findings by running CLI scripts (`fix_3d.py`, `fit_texts.py`, `fix_rotations.py`) or importing Python helpers (`straighten_links.straighten`, `data_columns.lay_out`, `cloud_safe.cloud_safe`) until `0 findings`.
+1. **Full rebuild:** After a Git merge, first run `check_saved_model.py "<path>"`: with duplicate Ids the API edits the wrong element. Run full rebuild script → assert `raised 0 exceptions` → `model.saveModel()`.
+2. **Automated QA gate (`0 findings`):** Run `python -B <skill>/scripts/rules_check.py "<Model Name>"` (`STYLE` notes are advisory). Fix findings by running CLI scripts (`fix_3d.py`, `fit_texts.py`, `fix_rotations.py`) or importing Python helpers (`straighten_links.straighten`, `data_columns.lay_out`, `cloud_safe.cloud_safe`) until `0 findings`. `rules_check.py` reads `.alp` only; for a split `.alpx`, run `check_saved_model.py "<path>"` and inspect the rest live.
 3. **Long virtual-time run:** `0` run errors, realistic KPIs, zero stuck agents or deadlocks.
 4. **Visual, video & Customer Acceptance Gate (mandatory):** Inspect live screenshots of every screen (required on every platform). Whenever video capture is available (or before final presentation/film delivery), also review 60–120 s of recorded video per 3D camera. Reject and fix immediately if ANY of these appear:
    - **Drive-through / clipping:** `FREE_SPACE_NAVIGATION` cutting through 3D-only obstacles, or inline highway nodes where vehicles clip waiting loads (use path-guided fleets or real obstacles, off-highway spurs, and adjacent buffer pads).
@@ -141,7 +141,8 @@ All scripts auto-discover the AnyLogic install (`ANYLOGIC_DIR` or default OS pat
 | `audit_canvas.py` | Run (CLI) | Bounding-box overlap & `ViewArea` check across all agents and experiments |
 | `check_3d.py` / `fix_3d.py` | Run (CLI) | Detect and auto-fix 3D z-fighting and text-on-plate overflow |
 | `check_people_anim.py` | Run (CLI) | Static indicators of frozen poses in saved 3D figures |
-| `check_flowcharts.py` | Run / Import | Saved XML checks for orphan blocks, unfed `Enter`s, dead-end `Exit`s and short `Exit → Enter` bridges (called by `rules_check.py`) |
+| `check_saved_model.py` | Run (CLI) | Offline check of an `.alp` or split `.alpx`: duplicate Ids, open `SelectOutput` ports, detached presentations (called by `rules_check.py` for Ids) |
+| `check_flowcharts.py` | Run / Import | Saved XML checks for orphan blocks, open `SelectOutput` ports, unfed `Enter`s, dead-end `Exit`s and short `Exit → Enter` bridges (called by `rules_check.py`) |
 | `check_presentations.py` | Import | Saved XML checks for detached presentations and misplaced custom-block previews (called by `rules_check.py`) |
 | `fit_texts.py` / `fix_rotations.py` | Run (CLI) | Auto-fit overflowing plate texts; fix radian-vs-degree design-time rotations |
 | `straighten_links.py` / `move_blocks.py` | Run / Import | Straighten slanted flowchart links (CLI or `straighten()`); move blocks while preserving connectors & custom-block `Port` links (`move_blocks()`) |

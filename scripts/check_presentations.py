@@ -48,21 +48,34 @@ def _contains(outer, inner):
     return outer[0] <= inner[0] and outer[1] <= inner[1] and inner[2] <= outer[2] and inner[3] <= outer[3]
 
 
+def ownership_findings(agent):
+    """Match embedded objects and their drawings by ID: a drawing can be renamed or moved into a group."""
+    owner = agent.findtext("Name", "?")
+    claims = {}
+    for eo in agent.findall("EmbeddedObjects/EmbeddedObject"):
+        key = int(eo.findtext("PresentationId") or 0)
+        if key:
+            claims.setdefault(key, []).append(f"{owner}.{eo.findtext('Name', '?')}")
+    drawings = {int(s.findtext("Id") or 0): s.findtext("Name", "?") for s in agent.iter("EmbeddedObjectPresentation")}
+    for key, name in drawings.items():
+        if key not in claims:
+            yield "presentation", f"{owner}.{name} has no linked population (drawing {key})"
+    for key, names in claims.items():
+        if key not in drawings:
+            yield "presentation", f"{names[0]} points to a missing drawing {key}"
+        if len(names) > 1:
+            yield "presentation", f"{', '.join(names)} share drawing {key}"
+
+
 def findings(root):
     for model in root.iter("Model"):
         frame = model.find("Frame")
         for agent in model.iter("ActiveObjectClass"):
             agent_name = agent.findtext("Name", "?")
+            yield from ownership_findings(agent)
             presentation = agent.find("Presentation")
             if presentation is None:
                 continue
-            populations = agent.findall("EmbeddedObjects/EmbeddedObject")
-            attached_ids = {population.findtext("PresentationId") for population in populations} - {None, ""}
-            for shape in presentation.iter("EmbeddedObjectPresentation"):
-                name = shape.findtext("Name", "")
-                if name.endswith("_presentation") and shape.findtext("Id") not in attached_ids:
-                    yield "presentation", f"{agent_name}.{name} has no linked population"
-
             areas = agent.findall("Areas/Area")
             presentation_views = [area for area in areas if area.findtext("Name") == "viewPresentation"]
             if presentation_views:

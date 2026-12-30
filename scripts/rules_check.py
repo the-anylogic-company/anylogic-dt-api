@@ -18,6 +18,7 @@ from _env import add_anylogic_path, find_alp, get_token  # noqa: E402
 from check_flowcharts import findings as flowchart_findings  # noqa: E402
 from check_people_anim import findings as pose_findings  # noqa: E402
 from check_presentations import findings as presentation_findings  # noqa: E402
+from check_saved_model import duplicate_id_findings  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -185,8 +186,10 @@ def main():
     for x in sl[:12]:
         style("flowcharts", x[8:].strip() + " (straighten_links.straighten)")
 
-    # Orphan blocks, unfed Enters, dead-end Exits, short Exit -> Enter bridges (saved file)
+    # Duplicate Ids; orphan blocks, open SelectOutput ports, unfed Enters, dead-end Exits, short bridges (saved file)
     if root is not None:
+        for category, description in duplicate_id_findings({os.path.basename(alp): root}):
+            bad(category, description)
         for category, description in flowchart_findings(root):
             if category == "flowchart review":
                 issues.append(f"   REVIEW [flowcharts] {description}")

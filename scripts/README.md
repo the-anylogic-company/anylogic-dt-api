@@ -21,7 +21,7 @@ pip install --require-hashes -r requirements.lock
 | `py4j`   | every script that talks to the IDE (the IDE package imports it)                 | yes                                               |
 | `Pillow` | `check_3d.py` (exact TrueType text metrics), `capture_window.py` (PNG encoding) | optional — both fall back to the standard library |
 
-`audit_skill.py`, `check_flowcharts.py`, `check_people_anim.py`, `check_presentations.py` and `cloud_safe.py` use the standard library only.
+`audit_skill.py`, `check_flowcharts.py`, `check_people_anim.py`, `check_presentations.py`, `check_saved_model.py` and `cloud_safe.py` use the standard library only.
 
 External tools and optional packages (not in `requirements.txt`):
 
@@ -44,6 +44,7 @@ Optional environment variables: `ANYLOGIC_DIR` (AnyLogic install folder, found a
 ```bash
 python -B rules_check.py "My Model"                # QA gate: findings + STYLE notes
 python -B rules_check.py "My Model" --house-style  # also count the presentation conventions as findings
+python -B check_saved_model.py "Model.alpx"        # offline: duplicate Ids, open SelectOutput ports, detached presentations
 python -B audit_skill.py --check                   # deterministic audit of the skill itself
 ```
 

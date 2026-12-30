@@ -42,6 +42,7 @@ By sending a contribution you confirm that you have the right to share it and ag
 
 ```bash
 python -B scripts/audit_skill.py --strict
+python -B -m unittest discover -s tests
 ```
 
-CI runs the same check on every push; all errors and warnings must be `0`.
+CI runs both on every push; all errors and warnings must be `0`.

@@ -71,7 +71,7 @@ See [scripts/README.md](scripts/README.md) for all environment variables and opt
 
 ## Acknowledgements
 
-Kudos to [@JacobenVosloo](https://github.com/JacobenVosloo) ([The AnyLogic Modeler](https://theanylogicmodeler.com/)) for the `Delay` completion vs departure test, the contrast-case idea and pointing out unwired `SelectOutput` branches.
+Kudos to [@JacobenVosloo](https://github.com/JacobenVosloo) ([The AnyLogic Modeler](https://theanylogicmodeler.com/)) for the `Delay` completion vs departure test, the contrast-case idea, and the saved-model checks for duplicate Ids, open `SelectOutput` branches and detached presentations, with `.alpx` support.
 
 ## License
 

@@ -3,6 +3,8 @@
 Findings per agent:
 - orphan block: a library flowchart block with no connectors and no reference from any code or parameter
   (typical after a rework deletes the middle of a chain and leaves its Enter, Sink or SelectOutput behind);
+- open SelectOutput port: a wired SelectOutput with no connector on in, outT or outF. The model builds and fails on
+  the first agent sent to an open branch. Blocks and connectors excluded from the build do not count;
 - unfed Enter: an Enter that nothing calls (`<name>.take(...)`) and nothing references;
 - dead-end Exit: an Exit with empty `On exit`, so agents leave the flowchart into nowhere;
 - short Exit -> Enter bridge: an Exit that hands agents to an Enter placed forward within BRIDGE_MIN_PX;
@@ -24,6 +26,7 @@ NO_LINK_TYPES = {
     "FluidSettings", "BatchSettings", "PedSettings", "TransporterControl",
 }
 LIB_PREFIX = "com.anylogic.libraries."
+SELECT_OUTPUT = (LIB_PREFIX + "processmodeling", "SelectOutput")
 
 
 def _code_texts(root):
@@ -34,6 +37,33 @@ def _code_texts(root):
             yield el.text
 
 
+def _in_build(element):
+    return element.findtext("ExcludeFromBuild") != "true"
+
+
+def select_output_findings(agent):
+    """Open ports of each SelectOutput. Either end of a saved connector can hold the output port."""
+    owner = agent.findtext("Name", "?")
+    ports = {
+        eo.findtext("Name"): set()
+        for eo in agent.findall("EmbeddedObjects/EmbeddedObject")
+        if _in_build(eo)
+        and (eo.findtext("ActiveObjectClass/PackageName"), eo.findtext("ActiveObjectClass/ClassName")) == SELECT_OUTPUT
+    }
+    for con in agent.findall("Connectors/Connector"):
+        for side in ("Source", "Target"):
+            block = con.find(f"{side}EmbeddedObjectReference")
+            if block is None or not _in_build(con) or block.findtext("ClassName", owner) != owner:
+                continue
+            ports.get(block.findtext("ItemName"), set()).add(con.findtext(f"{side}ConnectableItemReference/ItemName"))
+    for name, wired in sorted(ports.items()):
+        missing = [port for port in ("in", "outT", "outF") if port not in wired]
+        if not wired:
+            yield "flowcharts", f"{owner}.{name} (SelectOutput) is an orphan block: no connectors - wire or delete it"
+        elif missing:
+            yield "flowcharts", f"{owner}.{name} (SelectOutput) has no connector on {', '.join(missing)}"
+
+
 def findings(root):
     code = "\n".join(_code_texts(root))
     for agent in root.iter("ActiveObjectClass"):
@@ -41,6 +71,7 @@ def findings(root):
         eos = agent.findall("EmbeddedObjects/EmbeddedObject")
         if not eos:
             continue
+        yield from select_output_findings(agent)
         blocks = {}
         for eo in eos:
             cls = eo.find("ActiveObjectClass")
@@ -76,7 +107,7 @@ def findings(root):
             if not pkg.startswith(LIB_PREFIX) or typ in NO_LINK_TYPES:
                 continue
             links, used = degree.get(name, 0), refs(name)
-            if links == 0 and used == 0:
+            if links == 0 and used == 0 and (pkg, typ) != SELECT_OUTPUT:
                 yield "flowcharts", f"{aname}.{name} ({typ}) is an orphan block: no connectors, no code reference - delete it"
             elif typ == "Enter" and used == 0:
                 yield "flowcharts", f"{aname}.{name} (Enter) is never fed: nothing calls {name}.take(...)"

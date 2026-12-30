@@ -30,7 +30,7 @@
 
 - **`SelectOutput` defaults & double-evaluation crash:**
   - `setCondition(...)` alone does NOT switch mode from probabilistic `0.5` — always call `setConditionIsProbabilistic(False)`.
-  - **Unwired branch:** a model with an unconnected `outT`/`outF` builds with 0 exceptions and runs until the first agent takes that branch (`Agent can't leave the port ... it has no connections`). Connect both outputs, or run a case that sends an agent down each one.
+  - **Unwired branch:** a model with an unconnected `outT`/`outF` builds with 0 exceptions and runs until the first agent takes that branch (`Agent can't leave the port ... it has no connections`). Connect both outputs, or run a case that sends an agent down each one. A connector excluded from the build leaves its port open in the same way. `scripts/check_saved_model.py` lists open ports.
   - **`Choice-changed` crash:** `SelectOutput` evaluates its condition **twice** — before upstream `onExit` and again on exit. Never mutate routing fields in `SelectOutput.onEnter`, avoid side effects in the condition, and insert a zero-time unlimited `Queue` (`setMaximumCapacity("true")`) between any block whose `onExit` mutates routing fields and a downstream `SelectOutput`.
   - **`Hold` has no `size()`** (PML and Rail alike: agents only pass through it) — count the `Queue` in front of it.
   - **`Hold -> SelectOutput` stale condition trap:** A `Hold` directly feeding a `SelectOutput` lets `SelectOutput` pre-evaluate when the agent enters the upstream `Queue`, caching stale state. Insert a `0.05 s` `Delay` between `Hold` and `SelectOutput` when routing depends on live state at release time.
